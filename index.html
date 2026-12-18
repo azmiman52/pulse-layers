@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="data:," />
+    <meta
+      name="description"
+      content="Explore Ulul’Azmi Abdullah Iman’s full-stack experience with React, Java and PostgreSQL."
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ulul’Azmi Abdullah Iman · Pulse Layers</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        --bg: #080e16;
+        --card: #111c29;
+        --line: #2c3e50;
+        --ink: #f6f9ff;
+        --muted: #b1c3d6;
+        --accent: #6af1c1;
+        --tint: #163a37;
+        --grid: #668da6;
+        --art: #0e1926;
+        --wash: #1b393e;
+        --chip: #172536;
+        --edge: #7197b4;
+        --symbol: #d5ecff;
+        --wire: #5c849f;
+        --fade: #304761;
+        --deep: #172a3c;
+        --lip: #294255;
+        --side: #102132;
+        --shadow: #040b14;
+        --glow: #47efbc;
+        --active: #06392f;
+        --cap: #98ffdb;
+        --floor: #31ca99;
+        --highlight: #afffee;
+        --front: #298a74;
+        --right: #0c5545;
+        --led: #89b6d4;
+        --activeled: #caffea;
+        color-scheme: dark;
+        color: var(--ink);
+        background: radial-gradient(ellipse at 46% 48%, var(--art), var(--bg) 75%);
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+        font:
+          16px/1.5 "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      body.light {
+        color-scheme: light;
+        --bg: #e6eff4;
+        --card: #fff;
+        --line: #c7d7e0;
+        --ink: #112030;
+        --muted: #455f73;
+        --accent: #00644d;
+        --tint: #d6f8ed;
+        --grid: #446481;
+        --art: #f8fdff;
+        --wash: #cef2e9;
+        --chip: #edf4f8;
+        --edge: #597690;
+        --symbol: #213c5b;
+        --wire: #487891;
+        --fade: #f7fdff;
+        --deep: #b1c8dc;
+        --lip: #9cbad1;
+        --side: #7698b2;
+        --shadow: #436581;
+        --glow: #10b687;
+        --highlight: #078a65;
+        --led: #254c69;
+      }
+      main {
+        display: grid;
+        width: min(950px, 100%);
+        grid-template-columns: 1.22fr 1fr;
+        gap: 14px;
+        min-width: 0;
+        grid-template-areas: "info diagram" "experience diagram";
+      }
+      section {
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 26px;
+        min-width: 0;
+        box-shadow: 0 12px 35px #0209140a;
+      }
+      .info {
+        grid-area: info;
+        padding: 26px 34px 28px;
+      }
+      header,
+      footer,
+      .tag,
+      .line,
+      .tabs,
+      button,
+      a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+      }
+      a,
+      button {
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+        justify-content: center;
+        border: none;
+        font: inherit;
+        padding: 0;
+        min-height: 44px;
+        min-width: 44px;
+        text-decoration: none;
+        touch-action: manipulation;
+        font-weight: 600;
+      }
+      button:not(.level),
+      a {
+        border-radius: 12px;
+        transition:
+          background 0.18s,
+          color 0.18s;
+      }
+      button:hover:not(.level),
+      a:hover {
+        background: var(--tint);
+        color: var(--accent);
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      svg {
+        display: block;
+        flex: none;
+      }
+      .tag,
+      .line,
+      .eyebrow {
+        font:
+          600 14px/1.4 Consolas,
+          monospace;
+      }
+      .tag,
+      .eyebrow {
+        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: 0.09em;
+        color: var(--accent);
+      }
+      .theme,
+      .step {
+        border: 1px solid var(--edge);
+        border-radius: 50% !important;
+      }
+      h1 {
+        font:
+          700 clamp(42px, 6.2vw, 64px)/0.99 Arial,
+          sans-serif;
+        letter-spacing: -0.062em;
+        margin: 26px 0 14px;
+      }
+      p {
+        margin: 0;
+      }
+      .role {
+        font-size: 22px;
+        line-height: 1.32;
+        color: var(--muted);
+        letter-spacing: -0.03em;
+      }
+      .info footer {
+        margin-top: 24px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        gap: 4px;
+      }
+      .line {
+        font-weight: 400;
+        color: var(--muted);
+        letter-spacing: -0.01em;
+        gap: 8px;
+      }
+      .line .i {
+        height: 17px;
+        width: 17px;
+      }
+      .link {
+        color: var(--accent);
+        gap: 6px;
+        font-size: 15px;
+      }
+      .link .i {
+        width: 17px;
+      }
+      .experience {
+        grid-area: experience;
+        padding: 24px 30px 26px;
+      }
+      .tabs {
+        gap: 8px;
+        margin-bottom: 24px;
+        justify-content: space-between;
+      }
+      .skill {
+        background: var(--chip);
+        color: var(--muted);
+        flex: auto;
+        min-height: 48px;
+        font-size: 16px;
+        gap: 8px;
+        border: 1px solid transparent;
+        padding: 0 8px;
+      }
+      .skill[aria-pressed="true"] {
+        background: var(--tint);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .skill[aria-pressed="true"]:before {
+        content: "";
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        width: 4px;
+        height: 9px;
+        transform: rotate(45deg);
+        margin: 0 3px 3px 0;
+      }
+      .story {
+        margin-top: 8px;
+        line-height: 1.5;
+        font-size: 18px;
+        letter-spacing: -0.015em;
+        min-height: 4.5em;
+        text-wrap: pretty;
+      }
+      .diagram {
+        grid-area: diagram;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: radial-gradient(ellipse 78% 39% at 50% 44%, var(--wash), var(--art));
+        padding: 30px 0 22px;
+      }
+      .diagram:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(var(--grid) 0.8px, transparent 1px) center/16px 16px;
+        opacity: 0.35;
+        bottom: 135px;
+        mask-image: linear-gradient(transparent 5%, #000 28%, #000 70%, transparent 99%);
+      }
+      .diagram header,
+      .diagram footer {
+        margin-inline: 28px;
+      }
+      .diagram header .tag {
+        color: var(--muted);
+      }
+      .num {
+        color: var(--muted);
+        font:
+          14px Consolas,
+          monospace;
+      }
+      .num b {
+        color: var(--accent);
+      }
+      .diagram footer {
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+      }
+      .step svg {
+        width: 17px;
+      }
+      .current {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .current:before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 100%;
+        background: var(--accent);
+        box-shadow: 0 0 0 5px var(--tint);
+        margin: 0 4px;
+      }
+      .scene {
+        position: relative;
+        align-self: center;
+        width: 100%;
+        max-width: 420px;
+        aspect-ratio: 400/424;
+        margin: 12px 0;
+      }
+      .wires {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .level {
+        position: absolute;
+        width: 84%;
+        left: 8%;
+        height: 46%;
+        top: var(--y);
+        display: block;
+        clip-path: polygon(0 43%, 50% 0, 100% 43%, 100% 56%, 50% 100%, 0 56%);
+        transition: transform 0.32s cubic-bezier(0.22, 0.7, 0.28, 1);
+        --fill: url(#passive);
+        --bevel: var(--edge);
+        --l: var(--lip);
+        --r: var(--side);
+        --bulb: var(--led);
+        color: var(--symbol);
+      }
+      .level > svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .level[aria-pressed="true"] {
+        --fill: url(#picked);
+        --bevel: var(--highlight);
+        --l: var(--front);
+        --r: var(--right);
+        --bulb: var(--activeled);
+        color: var(--active);
+        transform: translateY(-4%) scale(1.055);
+      }
+      .level:hover {
+        --bevel: var(--accent);
+        transform: translateY(-5%) scale(1.04);
+      }
+      .level[aria-pressed="true"]:hover {
+        transform: translateY(-6%) scale(1.06);
+      }
+      .level:focus-visible .outline {
+        stroke: var(--ink);
+        stroke-width: 6px;
+        stroke-dasharray: 6 3;
+      }
+      .aura {
+        pointer-events: none;
+        position: absolute;
+        width: 100%;
+        height: 50%;
+        left: 0;
+        top: var(--pos);
+        background: radial-gradient(ellipse, var(--glow), transparent 67%);
+        opacity: 0.34;
+        transition: top 0.32s;
+      }
+      @media (max-width: 860px) {
+        .info,
+        .experience {
+          padding: 22px;
+        }
+        .skill {
+          font-size: 15px;
+          gap: 6px;
+        }
+        .info .line {
+          font-size: 13px;
+        }
+        .story {
+          font-size: 17px;
+        }
+        .diagram header,
+        .diagram footer {
+          margin-inline: 20px;
+        }
+        .info .role {
+          font-size: 20px;
+        }
+      }
+      @media (max-width: 760px) {
+        body {
+          padding: 16px 12px;
+        }
+        main {
+          grid-template-columns: 100%;
+          max-width: 470px;
+          grid-template-areas: "info" "diagram" "experience";
+          gap: 10px;
+        }
+        section {
+          border-radius: 20px;
+        }
+        .info {
+          padding: 12px 20px 8px;
+        }
+        h1 {
+          margin: 12px 0 9px;
+          font-size: clamp(32px, 10.6vw, 49px);
+        }
+        .info .role {
+          font-size: 18px;
+        }
+        .info footer {
+          margin-top: 14px;
+          padding-top: 4px;
+        }
+        .diagram {
+          padding: 18px 0 10px;
+        }
+        .scene {
+          width: min(100%, 284px);
+          margin: 0;
+        }
+        .diagram footer {
+          padding-top: 8px;
+        }
+        .diagram .tag,
+        .tag,
+        .eyebrow {
+          font-size: 12px;
+        }
+        .current {
+          font-size: 16px;
+        }
+        .experience {
+          padding: 14px;
+        }
+        .tabs {
+          margin-bottom: 16px;
+        }
+        .story {
+          font-size: 16px;
+        }
+        .skill {
+          padding: 0 4px;
+          gap: 5px;
+          min-height: 44px;
+        }
+        .skill svg {
+          width: 17px;
+        }
+        .link {
+          font-size: 14px;
+        }
+        .line {
+          gap: 4px;
+        }
+        .step {
+          border-radius: 12px !important;
+        }
+      }
+      @media (max-width: 430px), (min-width: 761px) and (max-width: 815px) {
+        .skill svg {
+          display: none;
+        }
+      }
+      @media (max-width: 375px) {
+        .info {
+          padding-inline: 14px;
+        }
+        .line svg,
+        .link svg {
+          display: none;
+        }
+        .skill {
+          font-size: 14px;
+        }
+        .tag,
+        .diagram .tag {
+          letter-spacing: 0.04em;
+        }
+        .tabs {
+          gap: 8px;
+        }
+        .experience {
+          padding-inline: 10px;
+        }
+        .diagram header,
+        .diagram footer {
+          margin-inline: 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+
+      /* The trace takes the place of the experience panel while exploring a request. */
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        --error: #ffab94;
+      }
+      body.light {
+        --error: #91280f;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .diagram footer {
+        background: var(--art);
+      }
+      .result {
+        overflow-wrap: anywhere;
+      }
+      @media (forced-colors: active) {
+        .level[aria-pressed="true"] .outline {
+          stroke: Highlight;
+          stroke-width: 5px;
+        }
+        .skill[aria-pressed="true"] {
+          outline: 2px solid Highlight;
+          outline-offset: -3px;
+        }
+      }
+      .diagram {
+        padding-bottom: 20px;
+      }
+      .simulator {
+        display: flex;
+        gap: 10px;
+        margin: 14px 24px 0;
+      }
+      .simulator select,
+      .run {
+        min-height: 46px;
+        border-radius: 12px;
+        font:
+          600 15px "Segoe UI",
+          sans-serif;
+      }
+      .simulator select {
+        flex: 1;
+        min-width: 0;
+        cursor: pointer;
+        padding: 0 8px;
+        border: 1px solid var(--edge);
+        background: var(--card);
+        color: var(--ink);
+      }
+      select:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .run {
+        background: var(--accent);
+        color: var(--bg);
+        gap: 7px;
+        padding: 0 15px;
+      }
+      .run svg {
+        width: 16px;
+      }
+      .run:hover:not(.level) {
+        box-shadow: inset 0 0 0 1px var(--accent);
+      }
+      .run.running {
+        color: var(--error);
+        background: var(--card);
+        border: 1px solid currentColor;
+      }
+      .trace {
+        grid-area: experience;
+        padding: 16px 24px 20px;
+        align-self: stretch;
+      }
+      .trace header {
+        margin-bottom: 8px;
+      }
+      .back {
+        color: var(--muted);
+        font-size: 14px;
+        gap: 4px;
+      }
+      .back svg {
+        width: 16px;
+      }
+      .trace ol {
+        display: grid;
+        gap: 8px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .trace li {
+        display: grid;
+        grid-template-columns: 20px 90px 1fr;
+        gap: 8px;
+        align-items: baseline;
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+      .trace .marker {
+        font:
+          600 14px Consolas,
+          monospace;
+        text-align: center;
+        color: var(--accent);
+      }
+      .trace li strong {
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .trace li[aria-current] strong,
+      .trace li[aria-current] {
+        color: var(--accent);
+      }
+      .trace li.failed,
+      .trace li.failed strong,
+      .trace li.failed .marker,
+      .result.failed {
+        color: var(--error);
+      }
+      .result {
+        color: var(--accent);
+        font:
+          600 15px/1.4 Consolas,
+          monospace;
+      }
+      .diagram footer {
+        min-height: 63px;
+      }
+      .flow {
+        z-index: 5;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        pointer-events: none;
+        color: var(--accent);
+        filter: drop-shadow(0 0 4px var(--glow));
+      }
+      .flow.failed {
+        color: var(--error);
+        filter: drop-shadow(0 0 3px var(--error));
+      }
+      .flow .moving {
+        stroke-dasharray: 0.19 0.81;
+        animation: send 0.72s ease-in-out both;
+      }
+      @keyframes send {
+        from {
+          stroke-dashoffset: 0.19;
+        }
+        to {
+          stroke-dashoffset: -0.81;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow .moving {
+          animation: none;
+          stroke-dasharray: none;
+        }
+      }
+      @media (max-width: 940px) {
+        .simulator {
+          margin-inline: 16px;
+          gap: 8px;
+        }
+        .run {
+          padding: 0 10px;
+        }
+        .trace {
+          padding: 14px 16px;
+        }
+        .trace li {
+          grid-template-columns: 16px 84px 1fr;
+          gap: 6px;
+          font-size: 14px;
+        }
+        .simulator select,
+        .run {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 840px) {
+        .run svg {
+          display: none;
+        }
+      }
+      @media (max-width: 760px) {
+        .diagram {
+          padding-bottom: 14px;
+          scroll-margin: 8px;
+        }
+        .diagram footer {
+          min-height: 53px;
+        }
+        .simulator {
+          margin-top: 10px;
+        }
+        .trace li {
+          grid-template-columns: 16px 1fr;
+          row-gap: 0;
+        }
+        .trace li span:last-child {
+          grid-column: 2;
+        }
+        .trace ol {
+          gap: 10px;
+        }
+        .scene {
+          width: min(100%, 260px);
+        }
+      }
+      @media (max-width: 380px) {
+        .simulator {
+          margin-inline: 10px;
+        }
+        .run {
+          padding-inline: 7px;
+        }
+        .simulator select {
+          padding-inline: 3px;
+        }
+        .trace .tag {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 375px) {
+        .simulator {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .simulator select,
+        .run {
+          width: 100%;
+        }
+        .run svg {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const themeKey = "pulse-layers-theme";
+      const systemTheme = matchMedia("(prefers-color-scheme: light)");
+      let preference;
+      try {
+        preference = localStorage.getItem(themeKey);
+      } catch {
+        /* Storage may be disabled. */
+      }
+      document.body.classList.toggle("light", preference ? preference === "light" : systemTheme.matches);
+    </script>
+    <main>
+      <section class="info" aria-label="Profile">
+        <header>
+          <span class="tag" id="brand"></span><button class="theme" aria-label="Light mode"></button>
+        </header>
+        <h1>Ulul’Azmi<br />Abdullah Iman</h1>
+        <p class="role">Full Stack Software Engineer</p>
+        <footer>
+          <span class="line"><span id="clock"></span>Jakarta · <time></time> WIB</span
+          ><a
+            class="link"
+            tabindex="0"
+            href="https://www.linkedin.com/in/ulul-azmi-abdullah-iman/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn</a
+          >
+        </footer>
+      </section>
+      <section class="diagram" aria-label="Interactive architecture">
+        <header>
+          <h2 class="tag" style="margin: 0">Stack explorer</h2>
+          <span class="num"></span>
+        </header>
+        <div class="scene" role="group" aria-label="Architecture layers"><div class="aura"></div></div>
+        <footer>
+          <span class="current"></span>
+          <div class="controls">
+            <button class="step" aria-label="Previous layer"></button
+            ><button class="step" aria-label="Next layer"></button>
+          </div>
+        </footer>
+        <div class="simulator" role="group" aria-label="Client-side request simulation">
+          <select aria-label="Request scenario" id="scenario">
+            <option value="success">Successful request</option>
+            <option value="validation">Validation failure</option>
+            <option value="database">Database failure</option>
+          </select>
+          <button class="run"></button>
+        </div>
+      </section>
+      <section class="experience" aria-label="Work experience">
+        <div class="tabs" role="group" aria-label="Skills"></div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 class="eyebrow" style="margin: 0"></h2>
+          <p class="story"></p>
+        </div>
+      </section>
+      <section class="trace" hidden aria-label="Simulated request log">
+        <header>
+          <h2 class="tag" style="margin: 0">Simulated trace</h2>
+          <button class="back">Back to skills</button>
+        </header>
+        <ol role="list" aria-label="Request steps"></ol>
+      </section>
+      <span class="sr-only" role="status" aria-atomic="true"></span>
+    </main>
+    <script>
+      const one = (s) => document.querySelector(s),
+        seq = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+      const layers = [
+        {
+          name: "React",
+          role: "Frontend",
+          story: "I build React dashboards where teams can submit keywords and review crawl results.",
+        },
+        {
+          name: "Java",
+          role: "Backend",
+          story: "At Maybank, I worked on payment services built with Java and Spring Boot.",
+        },
+        {
+          name: "PostgreSQL",
+          role: "Database",
+          story: "I use PostgreSQL to trace crawl requests and investigate delayed status updates.",
+        },
+      ];
+      const icons = {
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>',
+        moon: '<path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/>',
+        out: '<path d="M5 19 19 5M6 5h13v13"/>',
+        Java: '<path d="M3 8h14v6q0 5-5 5H8q-5 0-5-5ZM17 9q8 0 3 5h-3M6 2v2m4-2v2m4-2v2"/>',
+        React:
+          '<circle cx="12" cy="12" r="1"/>' +
+          seq(
+            3,
+            (i) =>
+              '<ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(' + i * 60 + ' 12 12)"/>',
+          ),
+        PostgreSQL:
+          '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/>',
+        stack: '<path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+      };
+      const icon = (k) =>
+        '<svg aria-hidden="true" class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+        icons[k] +
+        "</svg>";
+
+      icons.clock = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>';
+      icons.prev = '<path d="m15 5-7 7 7 7"/>';
+      icons.next = '<path d="m9 5 7 7-7 7"/>';
+      one("#brand").innerHTML = icon("stack") + "Developer profile";
+      one("#clock").innerHTML = icon("clock");
+      one(".link").innerHTML += icon("out");
+      function tick() {
+        one("time").textContent = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Jakarta",
+          hour: "2-digit",
+          minute: "2-digit",
+        }).format(new Date());
+      }
+      tick();
+      setInterval(tick, 10000);
+      function mode(light) {
+        document.body.classList.toggle("light", light);
+        let t = one(".theme");
+        t.innerHTML = icon(light ? "moon" : "sun");
+        t.setAttribute("aria-pressed", String(light));
+        t.title = light ? "Switch to dark mode" : "Switch to light mode";
+      }
+      mode(document.body.classList.contains("light"));
+      systemTheme.addEventListener("change", (event) => {
+        if (!preference) mode(event.matches);
+      });
+      one(".theme").onclick = () => {
+        const light = !document.body.classList.contains("light");
+        mode(light);
+        preference = light ? "light" : "dark";
+        try {
+          localStorage.setItem(themeKey, preference);
+        } catch {
+          /* Keep the in-memory choice. */
+        }
+      };
+      const scene = one(".scene");
+      scene.insertAdjacentHTML(
+        "beforeend",
+        `<svg aria-hidden="true" class="wires" viewBox="0 0 400 424">
+<defs>
+<linearGradient id="picked" x1="25%" y1="0%" x2="75%" y2="100%"><stop stop-color="var(--cap)"/><stop offset=".52" stop-color="#65f2c0"/><stop offset="1" stop-color="var(--floor)"/></linearGradient>
+<linearGradient id="passive" x1="20%" y1="0%" x2="75%" y2="100%"><stop stop-color="var(--fade)"/><stop offset="1" stop-color="var(--deep)"/></linearGradient>
+<pattern id="mesh" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 0 36 18 M36 0 0 18" fill="none" stroke="currentColor" stroke-width=".65" opacity=".22"/></pattern>
+</defs>
+<path d="M34 308 200 225 366 308V322L200 406 34 322Z" fill="var(--shadow)" opacity=".36"/>
+<g fill="none" stroke="var(--wire)" stroke-width="1.4">
+<path d="M56 110V318M82 110V320M318 109V322M344 107V318M200 60V372" stroke-dasharray="3 5"/>
+<path d="M14 324 200 418 386 324 M52 82 14 63 139 1M348 82 386 63 261 1" opacity=".42"/>
+</g>
+${[56, 82, 318, 344].map((x, i) => [156, 263].map((y) => '<circle cx="' + x + '" cy="' + (y + (i % 2) * 10) + '" r="3" fill="var(--accent)"/>').join("")).join("")}
+</svg>`,
+      );
+      // Both controls for a layer share the same selection state.
+      const controls = [];
+      const face = "M14 84Q8 81 14 78L161 7Q168 4 175 7L322 78Q328 81 322 84L175 155Q168 158 161 155Z";
+      layers.forEach(({ name: n, role }, k) => {
+        const y = k * 25.7 + 1;
+        const level = document.createElement("button");
+        level.className = "level";
+        level.setAttribute("aria-label", role + " layer, " + n);
+        level.style.setProperty("--y", y + "%");
+        level.style.zIndex = 3 - k;
+        level.innerHTML = `<svg viewBox="0 0 336 195" aria-hidden="true">
+<g stroke="var(--bevel)" stroke-linejoin="round" stroke-width="1.4">
+<path d="M11 81V99Q11 102 15 104L160 175Q164 177 168 177V150Z" fill="var(--l)"/>
+<path d="M325 81V99Q325 102 321 104L176 175Q172 177 168 177V150Z" fill="var(--r)"/>
+<path d="${face}" fill="var(--fill)" class="outline"/>
+</g>
+<path d="${face}" fill="url(#mesh)"/>
+<path d="${face}" transform="translate(168 81) scale(.91) translate(-168 -81)" fill="none" stroke="currentColor" opacity=".36"/>
+<g transform="${k === 0 ? "translate(146 44) scale(1.84 1.63)" : k === 1 ? "translate(130 83) scale(1.18)" : "translate(95 83) scale(1.18)"}" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">${icons[n]}</g>
+<text x="${k ? 186 : 168}" y="${k ? 104 : 106}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="currentColor">${n}</text>
+<path d="M33 102l62 30" stroke="var(--bulb)" stroke-linecap="round" stroke-width="2.5" opacity=".7"/>
+${seq(3, (i) => '<circle cx="' + (275 + 10 * i) + '" cy="' + (115 - 4.85 * i) + '" r="2.5" fill="var(--bulb)"/>')}
+</svg>`;
+        level.onclick = () => {
+          if (!trace.hidden) resetSimulation();
+          select(k);
+        };
+        scene.append(level);
+        const skill = document.createElement("button");
+        skill.className = "skill";
+        skill.innerHTML = icon(n) + n;
+        skill.onclick = () => select(k);
+        one(".tabs").append(skill);
+        controls.push([level, skill]);
+      });
+      let current = 0;
+      function select(k) {
+        current = k;
+        const { role, name, story } = layers[k];
+        controls.forEach((pair, index) =>
+          pair.forEach((button) => button.setAttribute("aria-pressed", String(index === k))),
+        );
+        one(".num").innerHTML = "<b>0" + (k + 1) + "</b> / 03";
+        one(".current").textContent = role;
+        one(".eyebrow").textContent = name + " in practice";
+        one(".story").textContent = story;
+        one(".aura").style.setProperty("--pos", k * 25.7 - 1 + "%");
+      }
+      document.querySelectorAll(".step").forEach((button, i) => {
+        button.innerHTML = icon(i ? "next" : "prev");
+        button.onclick = () => select((current + (i ? 1 : 2)) % 3);
+      });
+      select(1);
+
+      /* All requests are illustrative. No network, backend or database is involved.
+   A step identifies the receiving layer, its action and any failure. */
+      const request = { layer: 0, text: "GET /api/profile?id=42" };
+      const query = { layer: 1, text: "Validate ID and query profile" };
+      const scenarios = {
+        success: {
+          status: "200 OK",
+          steps: [
+            request,
+            query,
+            { layer: 2, text: "Find profile 42" },
+            { layer: 1, text: "Return profile as JSON" },
+            { layer: 0, text: "Display the profile" },
+          ],
+        },
+        validation: {
+          status: "400 Bad Request",
+          steps: [
+            { layer: 0, text: "GET /api/profile?id=abc" },
+            { layer: 1, text: "Reject nonnumeric ID. Skip database.", error: true },
+            { layer: 0, text: "Ask for a numeric ID" },
+          ],
+        },
+        database: {
+          status: "503 Service Unavailable",
+          steps: [
+            request,
+            query,
+            { layer: 2, text: "Connection timed out", error: true },
+            { layer: 1, text: "Return a temporary service error", error: true },
+            { layer: 0, text: "Offer a retry" },
+          ],
+        },
+      };
+      icons.play = '<path fill="currentColor" d="M5 3 20 12 5 21Z"/>';
+      icons.stop = '<rect x="5" y="5" width="14" height="14" rx="1" fill="currentColor"/>';
+      const runButton = one(".run"),
+        scenario = one("#scenario"),
+        log = one(".trace ol"),
+        trace = one(".trace");
+      one(".back").insertAdjacentHTML("afterbegin", icon("prev"));
+      one(".diagram footer").insertAdjacentHTML("beforeend", '<span class="result"></span>');
+      const result = one(".result");
+      const announcement = one("[role=status]");
+      scene.insertAdjacentHTML(
+        "beforeend",
+        '<svg class="flow" aria-hidden="true" viewBox="0 0 400 424"></svg>',
+      );
+      const flow = one(".flow");
+      let timer = null,
+        originalLayer = 1;
+      function running(active) {
+        runButton.classList.toggle("running", active);
+        runButton.innerHTML = active ? icon("stop") + "Stop" : icon("play") + "Run simulation";
+      }
+      function showTrace(visible) {
+        trace.hidden = !visible;
+        one(".experience").hidden = visible;
+        one(".current").hidden = visible;
+        one(".controls").hidden = visible;
+        result.hidden = !visible;
+      }
+      function resetSimulation() {
+        announcement.textContent = timer === null ? "Back to skills." : "Simulation stopped.";
+        clearTimeout(timer);
+        timer = null;
+        flow.replaceChildren();
+        showTrace(false);
+        result.textContent = "";
+        running(false);
+        select(originalLayer);
+      }
+      // Requests travel down the left rail. Responses return up the right.
+      function transfer(from, to, error) {
+        const down = to > from;
+        const x = down ? 46 : 354,
+          outer = down ? 10 : 390;
+        const start = from * 109 + 93,
+          end = to * 109 + 93,
+          turn = down ? 20 : -20;
+        const d =
+          "M" +
+          x +
+          " " +
+          start +
+          " Q" +
+          outer +
+          " " +
+          start +
+          " " +
+          outer +
+          " " +
+          (start + turn) +
+          " V" +
+          (end - turn) +
+          " Q" +
+          outer +
+          " " +
+          end +
+          " " +
+          x +
+          " " +
+          end;
+        flow.classList.toggle("failed", error);
+        flow.innerHTML =
+          '<g stroke="currentColor" stroke-linecap="round" fill="none"><path d="' +
+          d +
+          '" stroke-width="2" opacity=".55"/><path d="' +
+          d +
+          '" class="moving" pathLength="1" stroke-width="6"/><path d="M4 ' +
+          ((start + end) / 2 - turn * 0.15) +
+          "l6 " +
+          turn * 0.3 +
+          " " +
+          6 +
+          " " +
+          -turn * 0.3 +
+          '" transform="translate(' +
+          (outer - 10) +
+          ' 0)" stroke-width="3"/></g>';
+      }
+      function startSimulation() {
+        if (trace.hidden) originalLayer = current;
+        const { steps, status } = scenarios[scenario.value];
+        // Announce the start and outcome, leaving the full trace for review at any pace.
+        announcement.textContent =
+          "Running simulation. " + scenario.selectedOptions[0].textContent + ".";
+        showTrace(true);
+        running(true);
+        flow.replaceChildren();
+        log.replaceChildren();
+        const rows = steps.map(({ layer, text }, index) => {
+          const row = document.createElement("li");
+          row.hidden = true;
+          row.innerHTML =
+            '<span class="marker" aria-hidden="true">' +
+            (index + 1) +
+            "</span><strong>" +
+            layers[layer].name +
+            "</strong><span>" +
+            text +
+            "</span>";
+          log.append(row);
+          return row;
+        });
+        function advance(i) {
+          const step = steps[i];
+          if (i > 0) {
+            rows[i - 1].removeAttribute("aria-current");
+            rows[i - 1].firstElementChild.textContent = steps[i - 1].error ? "!" : "✓";
+          }
+          if (!step) {
+            timer = null;
+            flow.replaceChildren();
+            running(false);
+            result.classList.toggle(
+              "failed",
+              steps.some((s) => s.error),
+            );
+            result.textContent = status + " · " + steps.length + " steps";
+            announcement.textContent =
+              "Simulation complete. " +
+              status +
+              ". " +
+              steps.length +
+              " steps. " +
+              steps[steps.length - 1].text +
+              ".";
+            return;
+          }
+          select(step.layer);
+          const row = rows[i];
+          row.hidden = false;
+          row.setAttribute("aria-current", "step");
+          row.classList.toggle("failed", !!step.error);
+          if (step.error)
+            row.lastElementChild.insertAdjacentHTML(
+              "afterbegin",
+              '<span class="sr-only">Error. </span>',
+            );
+          result.classList.toggle("failed", !!step.error);
+          result.textContent = i + 1 + " / " + steps.length + " · " + step.text;
+          if (i > 0) transfer(steps[i - 1].layer, step.layer, !!step.error || !!steps[i - 1].error);
+          timer = setTimeout(() => advance(i + 1), 1250);
+        }
+        advance(0);
+        if (matchMedia("(max-width:760px)").matches && one(".diagram").offsetHeight <= innerHeight)
+          one(".diagram").scrollIntoView({ block: "start" });
+      }
+      running(false);
+      showTrace(false);
+      runButton.onclick = () => (timer === null ? startSimulation() : resetSimulation());
+      scenario.onchange = () => {
+        if (!trace.hidden) resetSimulation();
+      };
+      one(".back").onclick = () => {
+        resetSimulation();
+        controls[current][1].focus();
+      };
+    </script>
+  </body>
+</html>
